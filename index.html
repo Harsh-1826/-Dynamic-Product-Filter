@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamic Product Filter</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            padding: 40px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .filter-box {
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-size: 18px;
+            margin-right: 10px;
+        }
+
+        select {
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .electronics {
+            background: #2563eb;
+        }
+
+        .clothing {
+            background: #93c5fd;
+            color: #1e293b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Product Filter</h1>
+
+    <div class="filter-box">
+        <label>Filter by:</label>
+        <select id="filter" onchange="filterProducts()">
+            <option value="all">All Products</option>
+            <option value="electronics">Electronics</option>
+            <option value="clothing">Clothing</option>
+        </select>
+    </div>
+
+    <div class="products" id="productList"></div>
+
+    <script>
+        const products = [
+            { name: "Wireless Headphones", price: "$129.99", category: "electronics" },
+            { name: "Cotton T-Shirt", price: "$24.99", category: "clothing" },
+            { name: "Bluetooth Speaker", price: "$89.99", category: "electronics" },
+            { name: "Denim Jeans", price: "$59.99", category: "clothing" }
+        ];
+
+        function displayProducts(items) {
+            const list = document.getElementById("productList");
+            list.innerHTML = "";
+
+            items.forEach(product => {
+                list.innerHTML += `
+                    <div class="card">
+                        <div class="title">${product.name}</div>
+                        <div class="price">${product.price}</div>
+                        <span class="tag ${product.category}">
+                            ${product.category}
+                        </span>
+                    </div>
+                `;
+            });
+        }
+
+        function filterProducts() {
+            const value = document.getElementById("filter").value;
+
+            if (value === "all") {
+                displayProducts(products);
+            } else {
+                const filtered = products.filter(
+                    product => product.category === value
+                );
+                displayProducts(filtered);
+            }
+        }
+
+        // Initial load
+        displayProducts(products);
+    </script>
+
+</body>
+</html>
